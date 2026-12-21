@@ -1,0 +1,219 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<map version="1.0" orientation="orthogonal" renderorder="right-down" width="50" height="100" tilewidth="32" tileheight="32" nextobjectid="25">
+ <properties>
+  <property name="unity:scale" value="0.5"/>
+ </properties>
+ <tileset firstgid="1" name="collision32" tilewidth="32" tileheight="32">
+  <image source="../Sprite/collision32.png" width="160" height="32"/>
+  <tile id="0">
+   <objectgroup draworder="index">
+    <object id="0" x="0" y="0" width="32" height="32"/>
+   </objectgroup>
+  </tile>
+  <tile id="1">
+   <objectgroup draworder="index">
+    <object id="0" x="0" y="0">
+     <polygon points="0,0 32,32 0,32"/>
+    </object>
+   </objectgroup>
+  </tile>
+  <tile id="2">
+   <objectgroup draworder="index">
+    <object id="0" x="0" y="32">
+     <polygon points="0,0 32,-32 32,0"/>
+    </object>
+   </objectgroup>
+  </tile>
+  <tile id="3">
+   <objectgroup draworder="index">
+    <object id="0" x="0" y="0">
+     <polygon points="0,0 32,32 32,0"/>
+    </object>
+   </objectgroup>
+  </tile>
+  <tile id="4">
+   <objectgroup draworder="index">
+    <object id="0" x="0" y="32">
+     <polygon points="0,0 32,-32 0,-32"/>
+    </object>
+   </objectgroup>
+  </tile>
+ </tileset>
+ <tileset firstgid="6" name="ATR-LIGHT-32px_Tilemap" tilewidth="32" tileheight="32">
+  <image source="../Sprite/ATR-LIGHT-32px_Tilemap.png" width="512" height="1024"/>
+ </tileset>
+ <layer name="collisionTileLayer" width="50" height="100">
+  <properties>
+   <property name="unity:layer" value="Ground"/>
+  </properties>
+  <data encoding="base64" compression="zlib">
+   eJzt2tuOgzAMRVF3OvP/vzzyAxJCudiJEx8Hb4m3tmQh0kDLh4g+h2zRSwdW6cAqHVilA6vaWihdP3+2jbTdrAPFMnJtgmixcnhbLB2eFmuHl8XjHkHi/DqNTbP9CRwzn4+UZkynOO6vT8ea0oGVdi1Cd0jXH1THL+ksqA5tb3aMuFcfq3SM7WdV6Rjbj2Y8mrFFd/ReO3Mf472d6NhZ7RpEcv9beq9nM+NBcnBPizQ0B3e3SEN0cNpzDNXBac4xZAcnPcfQHdxlad2nR3BwPUsUB9eaL5EcXG2+SB2WzhXH7G0O9NKBlaXD81ic6oh6fkVwjFwnpsO3qI7auK03z31Hczx/29KOZ7Te/32z7ZwjLctsu+d5zTLbTsPVit9kdxuuevOlNadLeTk4iUViIPJ1cC2L1EDk7+BKFo2ByNZRejZy5HkdreH5/tksjqu23evGqtKBVWRHb83RfpZXlo7dSa9hvB2Wz+V7prluRHZoG3GgOk9xcNHPq3unOLh0YGXt8PqeL33uzD6QHBFLB1ZvcUTxoTq0+32zY4dNso/nmpeOdXk5tN/fFvOy5oi+/QNQpASk
+  </data>
+ </layer>
+ <layer name="backgroundTileLayer" width="50" height="100">
+  <properties>
+   <property name="unity:layer" value="Ground"/>
+  </properties>
+  <data encoding="base64" compression="zlib">
+   eJzVl82RxSAMg10LVEwlhApobfcQzXwoXHdmdcjkJQH/yJbMa1XVfq/9e8336ni38W3hd8OahWddWttgd9qeDnsd925++7t+wYZ+L/jvZvNBDO195t7HYt/YQzvT4pGNAZ/93TsMR66RHfrjczMfj9nmpRgVi9YJ9wUbzPuWw8Qax6Fh/YDtCb+sL+PgN+K84EM2ta9h/6gzR61n3bh2YF2rsx7CcGP/xrPjwX6a+Ca/5MmoEw/2gL7zrrhYW+FKrq06++ips9Yev57lR2s9N9ZV+Q1csn2rA32pdt4/y3wLS+E34X/Xty+IE3GklrBH9Zv9MeCTsSo21oj1I+bEXWudT6z3qLOfqV/EgbVjfZgf+47riTn9kZPCjrV7sP+GH/XN+2Fc7CqXaX6ou6wd54HrNHPiXXG7H6+F7I46e+hWH+bBmiTXQzFzVibWQ7YX/CXPQmpo6izUe+aw6qxdwixkHowzbRZq7bJ9SbOQ/GDvpWkv60efadrbsI/am/ZfivdpPpLmBzVAz4nzg7OP+afND+XBmqbOD2Lt+SfxfNYX/0SeszdSec46O++SeL7qrEkqzxvWam/qOfF2JknTq2U2kvWKWDLnJL2SPdfcNL3yOZiqV7TDeNP0ivxYdWLMb9SOaWsdc/ojJ4mdcPiL/7WMNU13yfN03W32PVF3mS/rn6S7POPynsoPzyeRHxO2tS+NH5yVzDONHzwL+GxLOpfcsFh19k/CuUQ5OmenrUvQK2LI/knUq4lvqfOcXGG/JekVc6BuuUb8d72STug9eZTKc9YllefLvqfynHgmnkvkx9cqrjSe+38RvUs5lzh27N1EvaK+sM/T9Io91exbkl6xr8mVNL3qdfZCsl7ty740vXI+peqVcErXKz3LT6peyTbzT9Qr2ks+X7EvyaM0vaKOJOsVeUp9SNQr5pGqV6qT8kzVK/ZIsl6R3wvv0vRK+6gF7G+eV7Rm1VlrYk5/5KR8sXZPfXuA+FHfvB+G2aXmuRZSd8kB1fam08yJ9w5/5KDXQnZHnT10q4/jQ96lzg/1LfsgcX70OmNJnR/E0Hs3aX5oLedg4vxg3JyHafPD65GqV/4fRGvS9Iq5cXan6RXtOm/T9Eo2/ZyVqFfEPJXnHbYZbxLP2ZutTvySeC7bxDGV5+RZKj/Y18Q1jR+MqdWXOyn8IKbKP5Uf5LriSpuDGz65L+3cznjJfWoZtYM9xdruiz9yUr5Yu6e+PXCLZ9a3H4bZZX7eI9RdckC1VS8QH+bEu+ImFqwbtVD8Yg/d6nPTxR9FIPaa
+  </data>
+ </layer>
+ <layer name="foregroundTileLayer" width="50" height="100">
+  <data encoding="base64" compression="zlib">
+   eJztnF9u3DYQxucpqds3xwiQ9L1AL5A/h4jXfne99AFy1RS5QLK9QJvcIDswf9AsTYkcrVaimv2AwUqiRPEjORzOkFqRM84444wzzvh58bmQ/mWWUhyP53u5SK49i9eRX4zY89/mK2YR2728Sq692cvbKO+icH6/l+v43K20w0XLlfIYwh/yyEM5bKK0wCXs5U/H/crjYS838TfE36W5aN16eegzQbr+dR1lSS4lHul4pjy2UUKUjTztY3OMc5/MMeXJjUnPM9eU970c6rs+fytdu/SNdbVj3K/mnUN5WQlR0rHJjlHvEnmbpOWO+679XsFD23yTeWf6Lq1L+obWo0c/5oDyqC2T2gjGnTXz4P575zNz4KX4bJre77WDc0Dr12ubVZ/W3h7YghbbI53v7Ar3B2mXR2qLVHL256X45yVj8a/j3tfy1G4guXkp7dGafnih7eG1H/+cqCzHQHl47bn6iqn/WAJzoFOB9vCOcd5+6LUHXuBLeMrlHdt5z6l5eOclY3h4n7Fj2/eK+8fYjzF1qzxq6srGadCpki5+kc7Xzr3jxV6u4i/Hl9LxeGHkMqZfmWObDo9cnjxD3moftrFczDWuzHOX5hfeG8nPSzQdn+82yjae30TB9yPNpt8n95IHvi/HmhbieZDOL8LXJJaxNfdy7cHkRx5pe6hvkvPFcvY1d57zB3P5EA+jvigPPnKfv0kett1Cpj3mhM5BaAcbT6rxf19L1/5Blp8nanls3/P6UDzXwvyKdvH6dcoDnVu6PYBy0T5Feb5VPMOY20p7AOWiZaq1H9jAltoDKBfG9VIdM0ds0a9VwKWGx5jxYU4olyDDsVR4zOXXjgX6Ape/k3TloXreYlw0BWNyTu+VBza0xGPKNYCasTQH5aJzkvfJdR2vsKFD+jHGj50jL0BMtKTnOmdM62AspswLELvSvtW6fgxhLeNVCVY/puCxVFyLGHWQ43mcQn9rAQ87v9yNzOsU+lsL+hU+em6fSQv4VEhXPQ/yyAO/vjV9r+mvxFjwpWrs+tyo6a/WHyR20xqPIezir7XnxIyUh42LpfEve57ed1l4r43RWSGulsb0OLb529gbMUdtA/woYkDX0sW4sPVwJeZ2a9KDuXYj/WsDz6SLqxF/Yw+CzcO+lzGIfSDXJk3FxsGCdLG6jeHwIIextaG9Gva4ry8ztybORB3AqW8PSG5fh56nsS10hLKT99S2wMbaqF9911SxAWINts+cyp4R06F/1cYRaoCuh5j3qW0y7QKfqdrDjllzzSuUi9XJqXgsEb+ij6GTdq9auo5Tu19rqfkI7WLXUIJ0/a425q5gPFwqfkXcH7HrB7UcFMwVW1j/wA56OSim5MHeSO+eSoVd//JyUEy5Tybd21K7p/IY6HyHPaxriCf2gfX/tfOgP9XE4VqGje22uO91COiECnYUO+Tl8WHSkvlAfCT1A1pbH8zB+oBBuj0SrG/SLkvrh9oefED6epDOzm/k0O7jh6V+2dI8sD19/l+614M4D3tYmD97vv9oAWr/7T4bbcPSPrIlY7dDUC7od42eLxm7LUHLhs6vLf6Wgu8/1jDultDq9wZenGJ/+9Aa9S7+fp3wfYqp/Vo79+n77q1mD48Xuf27x8yd0n2Nfd+yTT3+/Z++N1j7uKvQ9vDu028RxOH6eKzlvwBYN+jjsaS/5EHpO5a7Gcti4a2/Upx6KR4fnfeXvo/K8Zijr9XwsOUo6UeOxxxt9JfznlJ8N1cvfTx2Fe+2+G8graauUh7YD7tWzVr2nblur6Vr38QzaudNzMMu5HBdnXd9NHnn1tKv5LCOaY+csJ5i/4uBuMTWCD4/65a5daX021L7LQq+tV03Jq+NHMbZ7D1277ie/wCOAvzd
+  </data>
+ </layer>
+ <objectgroup name="playerObjectLayer">
+  <properties>
+   <property name="unity:layer" value="Background"/>
+  </properties>
+  <object id="2" name="End" x="736" y="3040" width="96" height="128">
+   <properties>
+    <property name="Type" value="End"/>
+    <property name="unity:layer" value="Trap"/>
+   </properties>
+  </object>
+  <object id="3" name="Player" x="1472" y="448" width="32" height="32">
+   <properties>
+    <property name="type" value="spawn"/>
+   </properties>
+   <ellipse/>
+  </object>
+ </objectgroup>
+ <objectgroup name="trapObjectLayer">
+  <properties>
+   <property name="unity:layer" value="Trap"/>
+  </properties>
+  <object id="4" name="Trap" x="192" y="1056" width="192" height="32">
+   <properties>
+    <property name="type" value="spike"/>
+   </properties>
+  </object>
+  <object id="5" name="Trap" x="448" y="1056" width="352" height="32">
+   <properties>
+    <property name="type" value="spike"/>
+   </properties>
+  </object>
+  <object id="6" name="Trap" x="864" y="1056" width="256" height="32">
+   <properties>
+    <property name="type" value="spike"/>
+   </properties>
+  </object>
+  <object id="7" name="Trap" x="1344" y="1056" width="128" height="32">
+   <properties>
+    <property name="type" value="spike"/>
+   </properties>
+  </object>
+  <object id="8" name="Trap" x="128" y="1856" width="480" height="32">
+   <properties>
+    <property name="type" value="spike"/>
+   </properties>
+  </object>
+  <object id="9" name="Trap" x="832" y="1856" width="544" height="32">
+   <properties>
+    <property name="type" value="spike"/>
+   </properties>
+  </object>
+  <object id="10" name="Trap" x="64" y="3136" width="160" height="32">
+   <properties>
+    <property name="type" value="spike"/>
+   </properties>
+  </object>
+  <object id="11" name="Trap" x="256" y="3136" width="128" height="32">
+   <properties>
+    <property name="type" value="spike"/>
+   </properties>
+  </object>
+  <object id="12" name="Trap" x="416" y="3136" width="96" height="32">
+   <properties>
+    <property name="type" value="spike"/>
+   </properties>
+  </object>
+  <object id="13" name="Trap" x="1056" y="3136" width="128" height="32">
+   <properties>
+    <property name="type" value="spike"/>
+   </properties>
+  </object>
+  <object id="14" name="Trap" x="1216" y="3136" width="256" height="32">
+   <properties>
+    <property name="type" value="spike"/>
+   </properties>
+  </object>
+ </objectgroup>
+ <objectgroup name="treasureObjectLayer">
+  <properties>
+   <property name="unity:layer" value="Treasure"/>
+  </properties>
+  <object id="15" name="Chest" x="1504" y="3104" width="64" height="64">
+   <properties>
+    <property name="lootLevel" value="good"/>
+    <property name="type" value="gold"/>
+   </properties>
+  </object>
+  <object id="16" name="Chest" x="1056" y="2016" width="64" height="64">
+   <properties>
+    <property name="lootLevel" value="basic"/>
+    <property name="type" value="basic"/>
+   </properties>
+  </object>
+  <object id="17" name="Chest" x="1216" y="1216" width="64" height="64">
+   <properties>
+    <property name="lootLevel" value="basic"/>
+    <property name="type" value="basic"/>
+   </properties>
+  </object>
+  <object id="18" name="Chest" x="320" y="448" width="64" height="64">
+   <properties>
+    <property name="lootLevel" value="basic"/>
+    <property name="type" value="basic"/>
+   </properties>
+  </object>
+ </objectgroup>
+ <objectgroup name="enemyObjectLayer">
+  <properties>
+   <property name="unity:layer" value="Background"/>
+  </properties>
+  <object id="19" name="Spawn" x="96" y="1344" width="64" height="64">
+   <properties>
+    <property name="max" value="1"/>
+    <property name="type" value="bat"/>
+   </properties>
+   <ellipse/>
+  </object>
+  <object id="20" name="Spawn" x="1088" y="736" width="64" height="64">
+   <properties>
+    <property name="max" value="1"/>
+    <property name="type" value="bat"/>
+   </properties>
+   <ellipse/>
+  </object>
+  <object id="21" name="Spawn" x="704" y="416" width="64" height="64">
+   <properties>
+    <property name="max" value="1"/>
+    <property name="type" value="slime"/>
+   </properties>
+   <ellipse/>
+  </object>
+  <object id="22" name="Spawn" x="96" y="2272" width="64" height="64">
+   <properties>
+    <property name="max" value="1"/>
+    <property name="type" value="bat"/>
+   </properties>
+   <ellipse/>
+  </object>
+  <object id="23" name="Spawn" x="96" y="2656" width="64" height="64">
+   <properties>
+    <property name="max" value="1"/>
+    <property name="type" value="bat"/>
+   </properties>
+   <ellipse/>
+  </object>
+  <object id="24" name="Spawn" x="640" y="2656" width="64" height="64">
+   <properties>
+    <property name="max" value="1"/>
+    <property name="type" value="slime"/>
+   </properties>
+   <ellipse/>
+  </object>
+ </objectgroup>
+</map>

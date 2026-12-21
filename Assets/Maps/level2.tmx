@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<map version="1.0" orientation="orthogonal" renderorder="right-down" width="50" height="50" tilewidth="16" tileheight="16" nextobjectid="30">
+ <tileset firstgid="1" name="tiles0" tilewidth="16" tileheight="16">
+  <image source="../Sprite/tiles0.png" width="832" height="32"/>
+ </tileset>
+ <tileset firstgid="105" name="tiles1" tilewidth="16" tileheight="16">
+  <image source="../Sprite/tiles1.png" width="704" height="32"/>
+ </tileset>
+ <tileset firstgid="193" name="collision" tilewidth="16" tileheight="16">
+  <image source="../Sprite/collision.png" width="80" height="16"/>
+  <tile id="0">
+   <objectgroup draworder="index">
+    <object id="0" x="0" y="0" width="16" height="16"/>
+   </objectgroup>
+  </tile>
+  <tile id="1">
+   <objectgroup draworder="index">
+    <object id="0" x="0" y="0">
+     <polygon points="0,0 16,16 0,16"/>
+    </object>
+   </objectgroup>
+  </tile>
+  <tile id="2">
+   <objectgroup draworder="index">
+    <object id="0" x="0" y="16">
+     <polygon points="0,0 16,-16 16,0"/>
+    </object>
+   </objectgroup>
+  </tile>
+  <tile id="3">
+   <objectgroup draworder="index">
+    <object id="0" x="0" y="16">
+     <polygon points="0,0 16,-16 0,-16"/>
+    </object>
+   </objectgroup>
+  </tile>
+  <tile id="4">
+   <objectgroup draworder="index">
+    <object id="0" x="0" y="0">
+     <polygon points="0,0 16,16 16,0"/>
+    </object>
+   </objectgroup>
+  </tile>
+ </tileset>
+ <layer name="collisionTileLayer" width="50" height="50">
+  <properties>
+   <property name="unity:layer" value="Ground"/>
+  </properties>
+  <data encoding="base64" compression="zlib">
+   eJzt17ENgDAUA1H23yqb0VBTwI9ytu4kt4TXELGu/Naz9HSw0sFKBysdrHSw0sGK5FgDI9Ti+JMOVjpYtTnSv2FtDlIt92CL40s6WOlgpYOVDlZtjvT/+zZHeqcdU+frmEnHnuecPl/HTFN3UJuDsLT3de+7Aae6CK8=
+  </data>
+ </layer>
+ <layer name="backgroundTileLayer" width="50" height="50">
+  <data encoding="base64" compression="zlib">
+   eJztw0EJAAAIBLDL6/X/W8ACwgZrkqqqqqqqqqo+Oqqqely0NBKf
+  </data>
+ </layer>
+ <layer name="foregroundTileLayer" width="50" height="50">
+  <data encoding="base64" compression="zlib">
+   eJztmVELwyAMhIvbu/99v3jdQ2GE00gbyHnkQDbGaP1MYg5tx/5q5+jZkwiQCsePoWVPIkAq8VDhUMqr4uBRP6o+mKQSD6X6UOBgisfVk/vku/2tmcEgO6droPmi/6jUuQoHS149Ue1XXFKKh93XdmRDe/POHEzyet4uffAOh0ofZMyrO1KKhwKHSj8vDi4p1Udx8MiePaDPfy+JzisY1mF0tmL9/Mjbs9SXki/J5Hid4x3wnOz8jlrH7PyO5MjMqyiOyqsYqcXjKQtLfURwWO/h+ZRR70fPGPkY5BE+CwN5I3THM7s/Gd2neF7G4/O40XtW5rTKMYuHF1+PCa2151u/lh8OzA==
+  </data>
+ </layer>
+ <objectgroup name="platformObjectLayer">
+  <properties>
+   <property name="unity:layer" value="Platform"/>
+  </properties>
+  <object id="1" name="Platform" x="128" y="448" width="80" height="16">
+   <properties>
+    <property name="maxTileX" value="31"/>
+    <property name="maxTileY" value="28"/>
+    <property name="minTileX" value="8"/>
+    <property name="minTileY" value="28"/>
+    <property name="velocity" value="0.2"/>
+   </properties>
+  </object>
+  <object id="2" name="Platform" x="352" y="144" width="80" height="16">
+   <properties>
+    <property name="maxTileX" value="22"/>
+    <property name="maxTileY" value="22"/>
+    <property name="minTileX" value="22"/>
+    <property name="minTileY" value="9"/>
+    <property name="velocity" value="0.2"/>
+   </properties>
+  </object>
+ </objectgroup>
+ <objectgroup name="enemyObjectLayer">
+  <properties>
+   <property name="unity:layer" value="Background"/>
+  </properties>
+  <object id="3" name="Spawn" x="128" y="688" width="32" height="32">
+   <properties>
+    <property name="max" value="1"/>
+    <property name="type" value="bat"/>
+   </properties>
+   <ellipse/>
+  </object>
+ </objectgroup>
+ <objectgroup name="treasureObjectLayer">
+  <properties>
+   <property name="unity:layer" value="Treasure"/>
+  </properties>
+  <object id="6" name="Chest" x="736" y="720" width="32" height="32">
+   <properties>
+    <property name="lootLevel" value="good"/>
+    <property name="type" value="gold"/>
+   </properties>
+  </object>
+  <object id="8" name="Chest" x="16" y="720" width="32" height="32">
+   <properties>
+    <property name="lootLevel" value="basic"/>
+    <property name="type" value="basic"/>
+   </properties>
+  </object>
+ </objectgroup>
+ <objectgroup name="trapObjectLayer">
+  <properties>
+   <property name="unity:layer" value="Trap"/>
+  </properties>
+  <object id="9" name="Trap" x="544" y="760" width="144" height="8">
+   <properties>
+    <property name="type" value="spike"/>
+   </properties>
+  </object>
+ </objectgroup>
+ <objectgroup name="playerObjectLayer">
+  <object id="24" name="Player" x="720" y="176" width="32" height="32">
+   <properties>
+    <property name="type" value="spawn"/>
+    <property name="unity:layer" value="Background"/>
+   </properties>
+   <ellipse/>
+  </object>
+  <object id="27" name="End" x="704" y="320" width="48" height="64">
+   <properties>
+    <property name="Type" value="End"/>
+    <property name="unity:layer" value="Trap"/>
+   </properties>
+  </object>
+ </objectgroup>
+</map>

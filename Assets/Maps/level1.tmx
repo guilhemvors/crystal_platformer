@@ -1,0 +1,224 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<map version="1.0" orientation="orthogonal" renderorder="right-down" width="150" height="100" tilewidth="16" tileheight="16" nextobjectid="33">
+ <tileset firstgid="1" name="tiles0" tilewidth="16" tileheight="16">
+  <image source="../Sprite/tiles0.png" width="832" height="32"/>
+ </tileset>
+ <tileset firstgid="105" name="tiles1" tilewidth="16" tileheight="16">
+  <image source="../Sprite/tiles1.png" width="704" height="32"/>
+ </tileset>
+ <tileset firstgid="193" name="collision" tilewidth="16" tileheight="16">
+  <image source="../Sprite/collision.png" width="80" height="16"/>
+  <tile id="0">
+   <objectgroup draworder="index">
+    <object id="0" x="0" y="0" width="16" height="16"/>
+   </objectgroup>
+  </tile>
+ </tileset>
+ <layer name="collisionTileLayer" width="150" height="100">
+  <properties>
+   <property name="unity:layer" value="Ground"/>
+  </properties>
+  <data encoding="base64" compression="zlib">
+   eJzt22FO4zAUhVH2v4psJTubGYFEpwLqJL482zlHev+guPYnCtTsb9DX/jHQ0+xd7S+GGrPvv67GNOv+v+pp1ue1iln3X1djm23/tTOH5NkkHltXY3i197N05bVuLLoiobWr357WdY+2rrNrPfuYV9aTNGpXJj9JurrvJOnKJOjKJOjK9Oyr+jmY8aaH0dbDmjRFiqZI0RQpmiJFU6RoioS/LW0PXW3Fy2ERuiJBVyToigRdkaArEh662nRFL7oiQVck6Gpdle+j6Gpdg3Tl98HF6IqEAbp6bKvrnT/3JN71vI909KxmmqN7cHfV5zXLHN3Pu6s+r+pp3Z9Wd++q+jxHmdZ9aqUrkzj/9OOPqvocz3yv0NX4qlvS1VqqG9LVmqobGrWr3v1d6ers1zr68a2fU73nqfOrXkuPrswYM+oZtapep3l9fr/w9bY36GD//33nrXo9rEFXJOzuXxGgKxJ0RYKuSNAVCboiQVck6IoEXZGgKxJ0RYKuSNhP/A/9kbs9jCt950pX9xTuqvswh+pONMN39s/7e1+NpjjtSlfwkzNdQYsjXcERLV3BGT91BVd81RVc9dwV9PD0WrhVr4c16IoEXZGgKxJ0RYKuSNAVCU9/v9qKl8MidEWCrkjQFQm6IkFXJOiKhOeurt51d1eef3RFgtdBEnRFgq5I0BUJLT+rG3NitgHWYIwxxpTOH9PCR58=
+  </data>
+ </layer>
+ <layer name="backgroundTileLayer" width="150" height="100">
+  <data encoding="base64" compression="zlib">
+   eJztwTEBAAAAwqD1T20ND6AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAvgzqYAAB
+  </data>
+ </layer>
+ <layer name="foregroundTileLayer" width="150" height="100">
+  <data encoding="base64" compression="zlib">
+   eJztwTEBAAAAwqD1T20ND6AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAvgzqYAAB
+  </data>
+ </layer>
+ <objectgroup name="platformObjectLayer">
+  <properties>
+   <property name="unity:layer" value="Platform"/>
+  </properties>
+  <object id="2" name="Platform" x="400" y="1024" width="112" height="16">
+   <properties>
+    <property name="maxTileX" value="114"/>
+    <property name="maxTileY" value="64"/>
+    <property name="minTileX" value="25"/>
+    <property name="minTileY" value="64"/>
+    <property name="velocity" value="0.2"/>
+   </properties>
+  </object>
+  <object id="7" name="Platform" x="2064" y="256" width="48" height="16">
+   <properties>
+    <property name="image" value="test.jpg"/>
+    <property name="maxTileX" value="129"/>
+    <property name="maxTileY" value="33"/>
+    <property name="minTileX" value="129"/>
+    <property name="minTileY" value="16"/>
+    <property name="onWay" value="true"/>
+    <property name="velocity" value="0.2"/>
+   </properties>
+  </object>
+ </objectgroup>
+ <objectgroup name="enemyObjectLayer">
+  <properties>
+   <property name="unity:layer" value="Background"/>
+  </properties>
+  <object id="4" name="Spawn" x="1216" y="368" width="32" height="32">
+   <properties>
+    <property name="max" value="1"/>
+    <property name="maxTileX" value="76"/>
+    <property name="maxTileY" value="40"/>
+    <property name="minTileX" value="76"/>
+    <property name="minTileY" value="23"/>
+    <property name="numberSpawn" value="1"/>
+    <property name="type" value="bat"/>
+   </properties>
+   <ellipse/>
+  </object>
+  <object id="6" name="Spawn" x="944" y="32" width="32" height="32">
+   <properties>
+    <property name="max" value="1"/>
+    <property name="maxTileX" value="81"/>
+    <property name="maxTileY" value="2"/>
+    <property name="minTileX" value="59"/>
+    <property name="minTileY" value="2"/>
+    <property name="numberSpawn" value="1"/>
+    <property name="type" value="bat"/>
+   </properties>
+   <ellipse/>
+  </object>
+  <object id="9" name="Spawn" x="2144" y="528" width="32" height="32">
+   <properties>
+    <property name="max" value="1"/>
+    <property name="numberSpawn" value="1"/>
+    <property name="type" value="slime"/>
+   </properties>
+   <ellipse/>
+  </object>
+  <object id="25" name="Spawn" x="2128" y="960" width="32" height="32">
+   <properties>
+    <property name="max" value="1"/>
+    <property name="numberSpawn" value="1"/>
+    <property name="type" value="slime"/>
+   </properties>
+   <ellipse/>
+  </object>
+ </objectgroup>
+ <objectgroup name="treasureObjectLayer">
+  <object id="10" name="Chest" x="768" y="128" width="32" height="32">
+   <properties>
+    <property name="object" value="dagger"/>
+    <property name="quantity" value="1"/>
+    <property name="type" value="gold"/>
+   </properties>
+  </object>
+  <object id="11" name="Chest" x="2320" y="208" width="32" height="32">
+   <properties>
+    <property name="object" value="lifePotion"/>
+    <property name="quantity" value="1"/>
+    <property name="type" value="iron"/>
+   </properties>
+  </object>
+  <object id="12" name="Chest" x="80" y="704" width="32" height="32">
+   <properties>
+    <property name="object" value="lifePotion"/>
+    <property name="quantity" value="3"/>
+    <property name="type" value="iron"/>
+   </properties>
+  </object>
+  <object id="13" name="Chest" x="336" y="1408" width="32" height="32">
+   <properties>
+    <property name="object" value="gun"/>
+    <property name="quantity" value="1"/>
+    <property name="type" value="gold"/>
+   </properties>
+  </object>
+ </objectgroup>
+ <objectgroup name="trapObjectLayer">
+  <object id="15" name="Trap" x="1072" y="168" width="208" height="8">
+   <properties>
+    <property name="type" value="spike"/>
+   </properties>
+  </object>
+  <object id="16" name="Trap" x="416" y="744" width="176" height="8">
+   <properties>
+    <property name="type" value="spike"/>
+   </properties>
+  </object>
+  <object id="17" name="Trap" x="624" y="744" width="160" height="8">
+   <properties>
+    <property name="type" value="spike"/>
+   </properties>
+  </object>
+  <object id="18" name="Trap" x="816" y="744" width="160" height="8">
+   <properties>
+    <property name="type" value="spike"/>
+   </properties>
+  </object>
+  <object id="19" name="Trap" x="1024" y="744" width="144" height="8">
+   <properties>
+    <property name="type" value="spike"/>
+   </properties>
+  </object>
+  <object id="20" name="Trap" x="1488" y="600" width="224" height="8">
+   <properties>
+    <property name="type" value="spike"/>
+   </properties>
+  </object>
+  <object id="21" name="Trap" x="32" y="1472" width="2336" height="16">
+   <properties>
+    <property name="type" value="lava"/>
+   </properties>
+  </object>
+  <object id="28" name="Trap" x="624" y="992" width="32" height="32">
+   <properties>
+    <property name="type" value="saw"/>
+   </properties>
+   <ellipse/>
+  </object>
+  <object id="30" name="Trap" x="1584" y="960" width="32" height="32">
+   <properties>
+    <property name="type" value="saw"/>
+   </properties>
+   <ellipse/>
+  </object>
+  <object id="31" name="Trap" x="1104" y="992" width="32" height="32">
+   <properties>
+    <property name="maxTileX" value="88"/>
+    <property name="maxTileY" value="62"/>
+    <property name="minTileX" value="69"/>
+    <property name="minTileY" value="62"/>
+    <property name="type" value="saw"/>
+    <property name="velocity" value="0.2"/>
+   </properties>
+   <ellipse/>
+  </object>
+ </objectgroup>
+ <objectgroup name="playerObjectLayer">
+  <object id="22" name="Player" x="48" y="96" width="32" height="32">
+   <properties>
+    <property name="type" value="spawn"/>
+    <property name="unity:layer" value="Background"/>
+   </properties>
+   <ellipse/>
+  </object>
+  <object id="23" name="End" x="2256" y="960" width="48" height="64">
+   <properties>
+    <property name="Type" value="End"/>
+    <property name="unity:layer" value="Trap"/>
+   </properties>
+  </object>
+  <object id="26" name="Teleporter" x="64" y="1376" width="48" height="64">
+   <properties>
+    <property name="number" value="1"/>
+    <property name="type" value="twoWay"/>
+    <property name="unity:layer" value="Trap"/>
+   </properties>
+  </object>
+  <object id="27" name="Teleporter" x="1904" y="672" width="48" height="64">
+   <properties>
+    <property name="number" value="1"/>
+    <property name="type" value="twoWay"/>
+    <property name="unity:layer" value="Trap"/>
+   </properties>
+  </object>
+ </objectgroup>
+</map>
