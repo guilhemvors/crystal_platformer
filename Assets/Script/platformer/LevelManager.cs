@@ -132,6 +132,8 @@ public class LevelManager : MonoBehaviour
 					platformRenderer.drawMode = SpriteDrawMode.Tiled;
 					platformRenderer.size = new Vector2(boxCollider.size.x, Constants.TILE_WORLD_SIZE);
 					platformRenderer.transform.localPosition = new Vector3(0, -Constants.TILE_WORLD_SIZE, 0);
+					// The tiled size is in local units, so the sprite must keep a scale of 1.
+					platformRenderer.transform.localScale = Vector3.one;
 					
 					_platforms.Add (platformBehaviour);
 				}
