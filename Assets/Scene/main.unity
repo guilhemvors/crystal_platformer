@@ -2583,7 +2583,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 160134, guid: e2f8f649739cfab40af12eba8446c079, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 460134, guid: e2f8f649739cfab40af12eba8446c079, type: 3}
       propertyPath: m_RootOrder
@@ -3157,7 +3157,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 197298, guid: b97b24da70db9d94e925268e196c462c, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 497298, guid: b97b24da70db9d94e925268e196c462c, type: 3}
       propertyPath: m_RootOrder
