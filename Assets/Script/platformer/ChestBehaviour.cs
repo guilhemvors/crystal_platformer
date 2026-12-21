@@ -47,7 +47,7 @@ public class ChestBehaviour : MonoBehaviour {
 		
 		//spriteRenderer.gameObject.transform.localPosition = new Vector3(sprite.texture.width * 0.5f , - sprite.texture.height * 0.5f , 0);
 
-		float deb = gameObject.transform.position.x + (sprite.texture.width * 0.5f) * 0.01f;
+		float deb = gameObject.transform.position.x + (sprite.texture.width * 0.5f) / Constants.PIXELS_PER_UNIT;
 		Debug.Log (deb);
 
 		Vector3 lootPos = new Vector3(deb,

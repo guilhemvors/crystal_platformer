@@ -114,23 +114,24 @@ public class LevelManager : MonoBehaviour
 		Transform platformObjectLayer = levels[startingLevel].transform.Find(Constants.PLATFORM_OBJECT_LAYER_NAME);
 		if (platformObjectLayer)
 		{
+			// Dynamically create tiled sprite for platform
+			Texture2D platformTileTexture = Resources.Load<Texture2D>("platformTile");
+			Rect tileRectangle = new Rect(0, 0, Constants.TILE_SIZE, Constants.TILE_SIZE);
+			// Tiled draw mode needs a Full Rect mesh.
+			Sprite platformTileSprite = Sprite.Create(platformTileTexture, tileRectangle, Vector2.zero, Constants.PIXELS_PER_UNIT, 0, SpriteMeshType.FullRect);
+			
 			foreach(Transform child in platformObjectLayer)
 			{
 				if (child.name == Constants.PLATFORM)
 				{
 					PlatformBehaviour platformBehaviour = child.gameObject.GetComponent<PlatformBehaviour>();
-					
-					// Dynamically create tiled sprite for platform
-	
 					BoxCollider2D boxCollider =  child.gameObject.GetComponent<BoxCollider2D>();
 					
-					Texture2D texture = Resources.Load<Texture2D>("platformTile");
-					texture.wrapMode = TextureWrapMode.Repeat;
-	
-					float platformSize = boxCollider.size.x * 100 / Constants.TILE_SIZE;
-					
-					platformBehaviour.spriteRenderer.sprite = Sprite.Create(texture, new Rect(0, 0, platformSize * Constants.TILE_SIZE, Constants.TILE_SIZE), Vector2.zero);
-					platformBehaviour.spriteRenderer.gameObject.transform.localPosition = new Vector3(0, - Constants.TILE_SIZE * 0.01f, 0);
+					SpriteRenderer platformRenderer = platformBehaviour.spriteRenderer;
+					platformRenderer.sprite = platformTileSprite;
+					platformRenderer.drawMode = SpriteDrawMode.Tiled;
+					platformRenderer.size = new Vector2(boxCollider.size.x, Constants.TILE_WORLD_SIZE);
+					platformRenderer.transform.localPosition = new Vector3(0, -Constants.TILE_WORLD_SIZE, 0);
 					
 					_platforms.Add (platformBehaviour);
 				}

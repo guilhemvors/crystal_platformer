@@ -13,6 +13,18 @@ public class LifeBehaviour : MonoBehaviour
 	
 	public Texture2D texture;
 	public Material material;
+	private Material _materialInstance = null;
+
+	public void Awake()
+	{
+		// SetFloat on the serialized material would change the asset itself, which the Editor then saves.
+		_materialInstance = new Material(material);
+	}
+
+	public void OnDestroy()
+	{
+		Destroy(_materialInstance);
+	}
 
 	public void add(float l)
 	{
@@ -29,7 +41,7 @@ public class LifeBehaviour : MonoBehaviour
 		if(Event.current.type.Equals(EventType.Repaint))
 		{ //Is the game being drawn?
 			Rect box = new Rect(xOffset, yOffset, texture.width*2, texture.height*2);
-			Graphics.DrawTexture(box, texture, material);
+			Graphics.DrawTexture(box, texture, _materialInstance);
 		}
 	}
 	
@@ -37,6 +49,6 @@ public class LifeBehaviour : MonoBehaviour
 	{
 		lifeText.text = "Life : " + life;
 		
-		material.SetFloat("_Cutoff", 1-life/maxLife + 0.001f);
+		_materialInstance.SetFloat("_Cutoff", 1-life/maxLife + 0.001f);
 	}
 }

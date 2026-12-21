@@ -4,6 +4,8 @@ public class Constants
 	public const string VELOCITY = "velocity"; 
 
 	public const int TILE_SIZE = 16;
+	public const float PIXELS_PER_UNIT = 100f;
+	public const float TILE_WORLD_SIZE = TILE_SIZE / PIXELS_PER_UNIT;
 	public const string MANAGER = "Manager";
 	
 	public const string PLAYER_OBJECT_LAYER_NAME = "playerObjectLayer";

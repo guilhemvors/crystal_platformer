@@ -56,7 +56,7 @@ public class LootBehaviour : MonoBehaviour {
 		// platform case
 		else
 		{
-			if (Utils.detectBottomCollisionWithPlatform(new Vector2(transform.position.x, transform.position.y), -Vector2.up, Constants.TILE_SIZE * 0.01f))
+			if (Utils.detectBottomCollisionWithPlatform(new Vector2(transform.position.x, transform.position.y), -Vector2.up, Constants.TILE_WORLD_SIZE))
 			{
 				rigidBody.linearVelocity = new Vector2(rigidBody.linearVelocity.x, 0);
 			}

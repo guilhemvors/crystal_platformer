@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.IO;
 using System.IO.Compression;
 using System.Linq;
@@ -61,7 +62,7 @@ namespace Tiled2Unity
 
         public static int GetAttributeAsInt(XElement elem, string attrName)
         {
-            return Convert.ToInt32(elem.Attribute(attrName).Value);
+            return Convert.ToInt32(elem.Attribute(attrName).Value, CultureInfo.InvariantCulture);
         }
 
         public static int GetAttributeAsInt(XElement elem, string attrName, int defaultValue)
@@ -76,7 +77,7 @@ namespace Tiled2Unity
 
         public static float GetAttributeAsFloat(XElement elem, string attrName)
         {
-            return Convert.ToSingle(elem.Attribute(attrName).Value);
+            return Convert.ToSingle(elem.Attribute(attrName).Value, CultureInfo.InvariantCulture);
         }
 
         public static float GetAttributeAsFloat(XElement elem, string attrName, float defaultValue)

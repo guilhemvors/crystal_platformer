@@ -10,7 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 428778}
   - component: {fileID: 21228792}
-  m_Layer: 0
+  m_Layer: 17
   m_Name: chestSprite
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -77,8 +77,8 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
+  m_SortingLayerID: 1023879619
+  m_SortingLayer: 1
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: fd3fa290de6d3eb40bb26798ef7e305b, type: 3}
@@ -103,7 +103,7 @@ GameObject:
   - component: {fileID: 461200}
   - component: {fileID: 5861200}
   - component: {fileID: 11461200}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Spawn
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -187,7 +187,7 @@ GameObject:
   - component: {fileID: 461220}
   - component: {fileID: 6161204}
   - component: {fileID: 11461214}
-  m_Layer: 0
+  m_Layer: 17
   m_Name: Chest
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -284,7 +284,7 @@ GameObject:
   - component: {fileID: 6161208}
   - component: {fileID: 11461222}
   - component: {fileID: 11461220}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: Trap
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -368,7 +368,7 @@ MonoBehaviour:
   knockback: 3
   damageTakerMask:
     serializedVersion: 2
-    m_Bits: 2147483648
+    m_Bits: 49152
   boxCollider: {fileID: 6161208}
 --- !u!114 &11461220
 MonoBehaviour:
@@ -394,7 +394,7 @@ GameObject:
   - component: {fileID: 3364888}
   - component: {fileID: 2364888}
   - component: {fileID: 11464924}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: 'mesh_[01]_[01]'
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -494,7 +494,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 464932}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: backgroundTileLayer_01
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -529,7 +529,7 @@ GameObject:
   - component: {fileID: 3364890}
   - component: {fileID: 2364890}
   - component: {fileID: 11464926}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: 'mesh_[00]_[00]'
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -629,7 +629,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 464936}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: collisionTileLayer_00
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -719,7 +719,7 @@ GameObject:
   m_Component:
   - component: {fileID: 497308}
   - component: {fileID: 6097376}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Collision
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1106,7 +1106,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 497314}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: playerObjectLayer
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1141,7 +1141,7 @@ GameObject:
   - component: {fileID: 497316}
   - component: {fileID: 6197346}
   - component: {fileID: 11497334}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: End
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1299,8 +1299,8 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
+  m_SortingLayerID: 1727969725
+  m_SortingLayer: 2
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: 1675554c14104304fa4e24afd2cc04ff, type: 3}
@@ -1324,7 +1324,7 @@ GameObject:
   m_Component:
   - component: {fileID: 497320}
   - component: {fileID: 5897364}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Player
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1391,7 +1391,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 497322}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: trapObjectLayer
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1433,7 +1433,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 497346}
-  m_Layer: 0
+  m_Layer: 17
   m_Name: treasureObjectLayer
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1468,7 +1468,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 497364}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: enemyObjectLayer
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1507,7 +1507,7 @@ GameObject:
   - component: {fileID: 5159990328652347413}
   - component: {fileID: 1578239467856437358}
   - component: {fileID: 4334888563803426606}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Spawn
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1592,7 +1592,7 @@ GameObject:
   - component: {fileID: 6013896093715021582}
   - component: {fileID: 5416255879324480355}
   - component: {fileID: 7926149592227578865}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: Trap
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1676,7 +1676,7 @@ MonoBehaviour:
   knockback: 3
   damageTakerMask:
     serializedVersion: 2
-    m_Bits: 2147483648
+    m_Bits: 49152
   boxCollider: {fileID: 6013896093715021582}
 --- !u!114 &7926149592227578865
 MonoBehaviour:
@@ -1701,7 +1701,7 @@ GameObject:
   - component: {fileID: 2526685958218335211}
   - component: {fileID: 2314826172130157586}
   - component: {fileID: 4437351042526294529}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Spawn
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1784,7 +1784,7 @@ GameObject:
   m_Component:
   - component: {fileID: 6977342015561549906}
   - component: {fileID: 8618895180849924305}
-  m_Layer: 0
+  m_Layer: 17
   m_Name: chestSprite
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1851,8 +1851,8 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
+  m_SortingLayerID: 1023879619
+  m_SortingLayer: 1
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: 860c3e083375cb745ab847f565c2886a, type: 3}
@@ -1878,7 +1878,7 @@ GameObject:
   - component: {fileID: 3027624872974705539}
   - component: {fileID: 7376414572907158978}
   - component: {fileID: 6228325114963411588}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: Trap
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1962,7 +1962,7 @@ MonoBehaviour:
   knockback: 3
   damageTakerMask:
     serializedVersion: 2
-    m_Bits: 2147483648
+    m_Bits: 49152
   boxCollider: {fileID: 3027624872974705539}
 --- !u!114 &6228325114963411588
 MonoBehaviour:
@@ -1988,7 +1988,7 @@ GameObject:
   - component: {fileID: 5791525796710324877}
   - component: {fileID: 6639643146806126691}
   - component: {fileID: 3269232763716790452}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: Trap
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2072,7 +2072,7 @@ MonoBehaviour:
   knockback: 3
   damageTakerMask:
     serializedVersion: 2
-    m_Bits: 2147483648
+    m_Bits: 49152
   boxCollider: {fileID: 5791525796710324877}
 --- !u!114 &3269232763716790452
 MonoBehaviour:
@@ -2098,7 +2098,7 @@ GameObject:
   - component: {fileID: 7883194937460168112}
   - component: {fileID: 2620961769695185268}
   - component: {fileID: 923679268521005145}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: Trap
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2182,7 +2182,7 @@ MonoBehaviour:
   knockback: 3
   damageTakerMask:
     serializedVersion: 2
-    m_Bits: 2147483648
+    m_Bits: 49152
   boxCollider: {fileID: 7883194937460168112}
 --- !u!114 &923679268521005145
 MonoBehaviour:
@@ -2208,7 +2208,7 @@ GameObject:
   - component: {fileID: 4383021500247499805}
   - component: {fileID: 7777422934879949134}
   - component: {fileID: 5042868310086507692}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: Trap
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2292,7 +2292,7 @@ MonoBehaviour:
   knockback: 3
   damageTakerMask:
     serializedVersion: 2
-    m_Bits: 2147483648
+    m_Bits: 49152
   boxCollider: {fileID: 4383021500247499805}
 --- !u!114 &5042868310086507692
 MonoBehaviour:
@@ -2317,7 +2317,7 @@ GameObject:
   - component: {fileID: 454983108927199457}
   - component: {fileID: 1808046922251433882}
   - component: {fileID: 3402588119466852683}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Spawn
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2402,7 +2402,7 @@ GameObject:
   - component: {fileID: 2697245957817240870}
   - component: {fileID: 3604104187853244530}
   - component: {fileID: 798650197485923174}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: Trap
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2486,7 +2486,7 @@ MonoBehaviour:
   knockback: 3
   damageTakerMask:
     serializedVersion: 2
-    m_Bits: 2147483648
+    m_Bits: 49152
   boxCollider: {fileID: 2697245957817240870}
 --- !u!114 &798650197485923174
 MonoBehaviour:
@@ -2511,7 +2511,7 @@ GameObject:
   - component: {fileID: 5937805463295853189}
   - component: {fileID: 1988274178677656158}
   - component: {fileID: 2356132792920448883}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Spawn
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2595,7 +2595,7 @@ GameObject:
   - component: {fileID: 2801014880939036347}
   - component: {fileID: 5039294259153232902}
   - component: {fileID: 3773941603016686146}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Spawn
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2679,7 +2679,7 @@ GameObject:
   - component: {fileID: 5779160339930183881}
   - component: {fileID: 6420749260244581678}
   - component: {fileID: 5609594628399773653}
-  m_Layer: 0
+  m_Layer: 17
   m_Name: Chest
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2776,7 +2776,7 @@ GameObject:
   - component: {fileID: 9013139445858574441}
   - component: {fileID: 7759971594561101892}
   - component: {fileID: 5583311530960289007}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: Trap
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2860,7 +2860,7 @@ MonoBehaviour:
   knockback: 3
   damageTakerMask:
     serializedVersion: 2
-    m_Bits: 2147483648
+    m_Bits: 49152
   boxCollider: {fileID: 9013139445858574441}
 --- !u!114 &5583311530960289007
 MonoBehaviour:
@@ -2886,7 +2886,7 @@ GameObject:
   - component: {fileID: 6797753511632462670}
   - component: {fileID: 4865425190997319873}
   - component: {fileID: 3736997892215468270}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: Trap
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2970,7 +2970,7 @@ MonoBehaviour:
   knockback: 3
   damageTakerMask:
     serializedVersion: 2
-    m_Bits: 2147483648
+    m_Bits: 49152
   boxCollider: {fileID: 6797753511632462670}
 --- !u!114 &3736997892215468270
 MonoBehaviour:
@@ -2996,7 +2996,7 @@ GameObject:
   - component: {fileID: 1354819271608270942}
   - component: {fileID: 435555165462589003}
   - component: {fileID: 9045942503069768024}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: Trap
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3080,7 +3080,7 @@ MonoBehaviour:
   knockback: 3
   damageTakerMask:
     serializedVersion: 2
-    m_Bits: 2147483648
+    m_Bits: 49152
   boxCollider: {fileID: 1354819271608270942}
 --- !u!114 &9045942503069768024
 MonoBehaviour:
@@ -3104,7 +3104,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2781638068804771212}
   - component: {fileID: 3007027172406302873}
-  m_Layer: 0
+  m_Layer: 17
   m_Name: chestSprite
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3171,8 +3171,8 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
+  m_SortingLayerID: 1023879619
+  m_SortingLayer: 1
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: 860c3e083375cb745ab847f565c2886a, type: 3}
@@ -3198,7 +3198,7 @@ GameObject:
   - component: {fileID: 7192074899747115899}
   - component: {fileID: 2502090538628789822}
   - component: {fileID: 1013936237876745936}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: Trap
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3282,7 +3282,7 @@ MonoBehaviour:
   knockback: 3
   damageTakerMask:
     serializedVersion: 2
-    m_Bits: 2147483648
+    m_Bits: 49152
   boxCollider: {fileID: 7192074899747115899}
 --- !u!114 &1013936237876745936
 MonoBehaviour:
@@ -3307,7 +3307,7 @@ GameObject:
   - component: {fileID: 759607127033648688}
   - component: {fileID: 5402697184333336110}
   - component: {fileID: 4193176480453080362}
-  m_Layer: 0
+  m_Layer: 17
   m_Name: Chest
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3402,7 +3402,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2341439859907023589}
   - component: {fileID: 3402926686282951376}
-  m_Layer: 0
+  m_Layer: 17
   m_Name: chestSprite
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3469,8 +3469,8 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
+  m_SortingLayerID: 1023879619
+  m_SortingLayer: 1
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: 860c3e083375cb745ab847f565c2886a, type: 3}
@@ -3495,7 +3495,7 @@ GameObject:
   - component: {fileID: 2503148041661057100}
   - component: {fileID: 6174509848719274192}
   - component: {fileID: 1609692362184557122}
-  m_Layer: 0
+  m_Layer: 17
   m_Name: Chest
   m_TagString: Untagged
   m_Icon: {fileID: 0}

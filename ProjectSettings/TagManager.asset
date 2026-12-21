@@ -3,7 +3,9 @@
 --- !u!78 &1
 TagManager:
   serializedVersion: 2
-  tags: []
+  tags:
+  - Ground
+  - Manager
   layers:
   - Default
   - TransparentFX
@@ -13,20 +15,20 @@ TagManager:
   - UI
   - 
   - 
+  - Background
+  - Platform
+  - Ground
+  - Trap
+  - Ghost
+  - 
+  - Player
+  - Enemy
+  - 
+  - Treasure
   - 
   - 
-  - 
-  - 
-  - 
-  - 
-  - 
-  - 
-  - 
-  - 
-  - 
-  - 
-  - 
-  - 
+  - Loot
+  - GhostLoot
   - 
   - 
   - 
@@ -40,4 +42,22 @@ TagManager:
   m_SortingLayers:
   - name: Default
     uniqueID: 0
+    locked: 0
+  - name: Background
+    uniqueID: 1023879619
+    locked: 0
+  - name: Ground
+    uniqueID: 1727969725
+    locked: 0
+  - name: Loot
+    uniqueID: 4028611731
+    locked: 0
+  - name: Enemy
+    uniqueID: 2407619859
+    locked: 0
+  - name: Player
+    uniqueID: 700495853
+    locked: 0
+  - name: Foreground
+    uniqueID: 2623858588
     locked: 0

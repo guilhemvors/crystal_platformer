@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Linq;
 using System.Text;
 using System.Xml;
@@ -232,15 +233,7 @@ namespace Tiled2Unity
                 EdgeCollider2D collider = gameObject.AddComponent<EdgeCollider2D>();
                 collider.isTrigger = isTrigger;
                 string data = xmlEdgeCollider2D.Element("Points").Value;
-
-                // The data looks like this:
-                //  x0,y0 x1,y1 x2,y2 ...
-                var points = from pt in data.Split(' ')
-                             let x = Convert.ToSingle(pt.Split(',')[0])
-                             let y = Convert.ToSingle(pt.Split(',')[1])
-                             select new Vector2(x, y);
-
-                collider.points = points.ToArray();
+                collider.points = ParsePoints(data);
             }
 
             // Polygon colliders
@@ -255,17 +248,22 @@ namespace Tiled2Unity
                 for (int p = 0; p < collider.pathCount; ++p)
                 {
                     string data = paths[p].Value;
-
-                    // The data looks like this:
-                    //  x0,y0 x1,y1 x2,y2 ...
-                    var points = from pt in data.Split(' ')
-                                 let x = Convert.ToSingle(pt.Split(',')[0])
-                                 let y = Convert.ToSingle(pt.Split(',')[1])
-                                 select new Vector2(x, y);
-
-                    collider.SetPath(p, points.ToArray());
+                    Vector2[] points = ParsePoints(data);
+                    collider.SetPath(p, points);
                 }
             }
+        }
+
+        // The data looks like this:
+        //  x0,y0 x1,y1 x2,y2 ...
+        private Vector2[] ParsePoints(string data)
+        {
+            IEnumerable<Vector2> points = from pointText in data.Split(' ')
+                                          let coordinates = pointText.Split(',')
+                                          let x = Convert.ToSingle(coordinates[0], CultureInfo.InvariantCulture)
+                                          let y = Convert.ToSingle(coordinates[1], CultureInfo.InvariantCulture)
+                                          select new Vector2(x, y);
+            return points.ToArray();
         }
 
         private GameObject CreateCopyFromMeshObj(string copyFromName, string objPath)

@@ -101,7 +101,7 @@ public class PlatformBehaviour : MonoBehaviour {
 		// rayCast this shit and see if normal is up and collision is done with a platform
 		if (col.gameObject.layer == LayerMask.NameToLayer("Loot") || col.gameObject.layer == LayerMask.NameToLayer("GhostLoot"))
 		{
-			if (Utils.detectBottomCollisionWithPlatform(new Vector2(col.transform.position.x, col.transform.position.y), -Vector2.up, Constants.TILE_SIZE * 0.01f))
+			if (Utils.detectBottomCollisionWithPlatform(new Vector2(col.transform.position.x, col.transform.position.y), -Vector2.up, Constants.TILE_WORLD_SIZE))
 			{
 				col.gameObject.transform.parent = gameObject.transform; 
 			}
@@ -110,7 +110,7 @@ public class PlatformBehaviour : MonoBehaviour {
 		{
 			if (col.gameObject.GetComponent<EnemyBehaviour> ().isMoveableByPlatform)
 			{
-				if (Utils.detectBottomCollisionWithPlatform(new Vector2(col.transform.position.x, col.transform.position.y), -Vector2.up, Constants.TILE_SIZE * 0.01f))
+				if (Utils.detectBottomCollisionWithPlatform(new Vector2(col.transform.position.x, col.transform.position.y), -Vector2.up, Constants.TILE_WORLD_SIZE))
 				{
 					col.gameObject.transform.parent = gameObject.transform; 
 				}

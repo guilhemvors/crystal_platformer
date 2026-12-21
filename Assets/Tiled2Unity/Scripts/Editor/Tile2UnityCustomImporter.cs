@@ -1,6 +1,7 @@
 ﻿using UnityEngine;
 using System.Collections.Generic;
 using System;
+using System.Globalization;
 
 [Tiled2Unity.CustomTiledImporter]
 class Tile2UnityCustomImporter : Tiled2Unity.ICustomTiledImporter
@@ -20,7 +21,7 @@ class Tile2UnityCustomImporter : Tiled2Unity.ICustomTiledImporter
 		{
 			SpawnEnemyBehaviour spawnBehaviour = gameObject.AddComponent<SpawnEnemyBehaviour> ();
 			spawnBehaviour.type = EnemyManager.getEnemyType(keyValuePairs[Constants.TYPE]);
-			spawnBehaviour.max = Convert.ToInt32(keyValuePairs[Constants.MAX]);
+			spawnBehaviour.max = Convert.ToInt32(keyValuePairs[Constants.MAX], CultureInfo.InvariantCulture);
 		}
 		else if (gameObject.name == Constants.TRAP)
 		{
@@ -47,15 +48,15 @@ class Tile2UnityCustomImporter : Tiled2Unity.ICustomTiledImporter
 			
 			// FIXME we need to set negative values because top left anchor of the level is at 0, 0 while in tiled it's 
 			// bottom left
-			Vector2 minPos = new Vector2(System.Convert.ToInt32 (keyValuePairs[Constants.MIN_TILE_X]) * Constants.TILE_SIZE,
-			                             -System.Convert.ToInt32 (keyValuePairs[Constants.MIN_TILE_Y]) * Constants.TILE_SIZE);
+			Vector2 minPos = new Vector2(System.Convert.ToInt32 (keyValuePairs[Constants.MIN_TILE_X], CultureInfo.InvariantCulture) * Constants.TILE_SIZE,
+			                             -System.Convert.ToInt32 (keyValuePairs[Constants.MIN_TILE_Y], CultureInfo.InvariantCulture) * Constants.TILE_SIZE);
 			
-			Vector2 maxPos = new Vector2(System.Convert.ToInt32 (keyValuePairs[Constants.MAX_TILE_X]) * Constants.TILE_SIZE,
-			                             -System.Convert.ToInt32 (keyValuePairs[Constants.MAX_TILE_Y]) * Constants.TILE_SIZE);
+			Vector2 maxPos = new Vector2(System.Convert.ToInt32 (keyValuePairs[Constants.MAX_TILE_X], CultureInfo.InvariantCulture) * Constants.TILE_SIZE,
+			                             -System.Convert.ToInt32 (keyValuePairs[Constants.MAX_TILE_Y], CultureInfo.InvariantCulture) * Constants.TILE_SIZE);
 			
 			platformBehaviour.minPos = minPos/100;
 			platformBehaviour.maxPos = maxPos/100;
-			platformBehaviour.velocity = System.Convert.ToSingle(keyValuePairs[Constants.VELOCITY]);
+			platformBehaviour.velocity = System.Convert.ToSingle(keyValuePairs[Constants.VELOCITY], CultureInfo.InvariantCulture);
 			
 			// adding graphics to platform
 			GameObject go = new GameObject();
