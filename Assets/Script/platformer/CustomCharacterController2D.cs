@@ -257,7 +257,9 @@ public class CustomCharacterController2D : MonoBehaviour
 		
 		// clear our state
 		collisionState.reset();
-		_raycastHitsLastFrame = new List<RaycastHit2D> (_raycastHitsThisFrame);
+		List<RaycastHit2D> hitsToReuse = _raycastHitsLastFrame;
+		_raycastHitsLastFrame = _raycastHitsThisFrame;
+		_raycastHitsThisFrame = hitsToReuse;
 		_raycastHitsThisFrame.Clear();
 		_isGoingUpSlope = false;
 		_slopeSpeedModifier = 1f;
@@ -322,29 +324,12 @@ public class CustomCharacterController2D : MonoBehaviour
 	/// </summary>
 	private void sendOnStartCollision()
 	{
-		List<EntityId> rayCastColliderId  = new List<EntityId> ();
-		for( var i = 0; i < _raycastHitsThisFrame.Count; ++i)
+		for( int hitIndex = 0; hitIndex < _raycastHitsThisFrame.Count; hitIndex++ )
 		{
-			// if ray cast hit last frame does not contains the new hits & does not contain two time the same collider
-			// send on start collision
-			CharacterControllerCollider ccc = _raycastHitsThisFrame[i].collider.GetComponent<CharacterControllerCollider> ();
-			if (ccc != null && !rayCastColliderId.Contains(_raycastHitsThisFrame[i].collider.gameObject.GetEntityId()))
+			CharacterControllerCollider hitCollider = getColliderToNotify( _raycastHitsThisFrame, hitIndex, _raycastHitsLastFrame );
+			if( hitCollider != null )
 			{
-				bool sendStartEvent = true;
-				for (int j = 0; j < _raycastHitsLastFrame.Count;  ++j)
-				{
-					if (_raycastHitsLastFrame[j].collider.gameObject.GetEntityId() ==
-						_raycastHitsThisFrame[i].collider.gameObject.GetEntityId())
-					{
-						sendStartEvent = false;
-					}
-				}
-				
-				if (sendStartEvent)
-				{
-					rayCastColliderId.Add(_raycastHitsThisFrame[i].collider.gameObject.GetEntityId());
-					ccc.onStartCharacterCollision2D(boxCollider, _raycastHitsThisFrame[i]);
-				}
+				hitCollider.onStartCharacterCollision2D( boxCollider, _raycastHitsThisFrame[hitIndex] );
 			}
 		}
 	}
@@ -355,30 +340,43 @@ public class CustomCharacterController2D : MonoBehaviour
 	/// </summary>
 	private void sendOnEndCollision()
 	{
-		List<EntityId> rayCastColliderId = new List<EntityId>();
-		for( var i = 0; i < _raycastHitsLastFrame.Count; i++ )
+		for( int hitIndex = 0; hitIndex < _raycastHitsLastFrame.Count; hitIndex++ )
 		{
-			// if ray cast hit this frame does not contains the last hits
-			// send on end collision
-			CharacterControllerCollider ccc = _raycastHitsLastFrame[i].collider.GetComponent<CharacterControllerCollider> ();
-			if (ccc != null && !rayCastColliderId.Contains(_raycastHitsLastFrame[i].collider.gameObject.GetEntityId()))
+			CharacterControllerCollider hitCollider = getColliderToNotify( _raycastHitsLastFrame, hitIndex, _raycastHitsThisFrame );
+			if( hitCollider != null )
 			{
-				bool sendEndEvent = true;
-				for (int j = 0; j < _raycastHitsThisFrame.Count;  ++j)
-				{
-					if (_raycastHitsThisFrame[j].collider.gameObject.GetEntityId() == _raycastHitsLastFrame[i].collider.gameObject.GetEntityId())
-					{
-						sendEndEvent = false;
-					}
-				}
-				
-				if (sendEndEvent)
-				{
-					rayCastColliderId.Add(_raycastHitsLastFrame[i].collider.gameObject.GetEntityId());
-					ccc.onEndCharacterCollision2D(boxCollider, _raycastHitsLastFrame[i]);
-				}
+				hitCollider.onEndCharacterCollision2D( boxCollider, _raycastHitsLastFrame[hitIndex] );
 			}
 		}
+	}
+
+
+	// Several rays can hit the same object, so only its first hit in the list is notified.
+	private CharacterControllerCollider getColliderToNotify( List<RaycastHit2D> hits, int hitIndex, List<RaycastHit2D> otherFrameHits )
+	{
+		GameObject hitObject = hits[hitIndex].collider.gameObject;
+		bool isRepeatedHit = containsObject( hits, hitIndex, hitObject );
+		bool isHitInOtherFrame = containsObject( otherFrameHits, otherFrameHits.Count, hitObject );
+		if( isRepeatedHit || isHitInOtherFrame )
+		{
+			return null;
+		}
+
+		return hitObject.GetComponent<CharacterControllerCollider>();
+	}
+
+
+	private bool containsObject( List<RaycastHit2D> hits, int hitCount, GameObject searchedObject )
+	{
+		for( int hitIndex = 0; hitIndex < hitCount; hitIndex++ )
+		{
+			if( hits[hitIndex].collider.gameObject == searchedObject )
+			{
+				return true;
+			}
+		}
+
+		return false;
 	}
 	
 	
