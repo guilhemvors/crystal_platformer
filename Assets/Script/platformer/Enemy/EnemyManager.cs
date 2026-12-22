@@ -68,4 +68,20 @@ public class EnemyManager : MonoBehaviour
 		enemy.spawner.numberEnemySpawned --;
 		enemies.Remove(enemy.gameObject);
 	}
+
+
+	public void destroyAll()
+	{
+		// An enemy riding a platform is a child of that platform, not of parentContainer.
+		foreach (GameObject enemy in enemies)
+		{
+			Destroy(enemy);
+		}
+		enemies.Clear();
+
+		foreach (SpawnEnemyBehaviour spawn in _enemySpawns)
+		{
+			spawn.numberEnemySpawned = 0;
+		}
+	}
 }

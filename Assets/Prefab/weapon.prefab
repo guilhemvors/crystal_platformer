@@ -156,7 +156,7 @@ MonoBehaviour:
   yFallSpeed: -0.5
   notPickableTime: 1
   lootCollider: {fileID: 6148106}
-  rigidBody: {fileID: 0}
+  rigidBody: {fileID: 5065126}
   weaponName: 0
 --- !u!50 &5065126
 Rigidbody2D:

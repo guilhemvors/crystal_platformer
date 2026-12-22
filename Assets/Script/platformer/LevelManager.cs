@@ -48,6 +48,13 @@ public class LevelManager : MonoBehaviour
 		startingLevel = startingLvl;
 
 		resetLevel();
+
+		// Not in resetLevel(): the M key calls it alone, and the current level still needs these lists.
+		_traps.Clear();
+		_platforms.Clear();
+		_chests.Clear();
+		_ends.Clear();
+		GameManager.instance.enemyManager.enemySpawns.Clear();
 	
 		
 		//  Activate this level
@@ -168,10 +175,7 @@ public class LevelManager : MonoBehaviour
 
 		GameManager.instance.playerBehaviour.resetPlayer();
 
-		foreach (Transform child in enemyManager.parentContainer.transform)
-		{
-			Destroy (child.gameObject);
-		}
+		enemyManager.destroyAll();
 		foreach (Transform child in lootManager.parentContainer.transform)
 		{
 			Destroy(child.gameObject);
