@@ -75,20 +75,4 @@ public class LootManager : MonoBehaviour {
 			break;
 		}
 	}
-	
-	
-	public static LootManager.LootLevel getLootLevel(string level)
-	{
-		LootLevel result = LootLevel.basic;
-		switch (level)
-		{
-			case "basic":
-				result = LootLevel.basic;
-				break;
-			case "good":
-				result = LootLevel.good;
-				break;
-		}
-		return result;
-	}
 }

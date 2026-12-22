@@ -14,21 +14,6 @@ public class EnemyManager : MonoBehaviour
 		SLIME
 	}
 	
-	public static Type getEnemyType(string type)
-	{
-		Type result = Type.BAT;
-		switch (type)
-		{
-			case Constants.BAT_ENEMY:
-				result = Type.BAT;
-				break;
-		case Constants.SLIME_ENEMY:
-				result = Type.SLIME;
-				break;
-		}
-		return result;
-	}
-
 	// list of enemy spawn gameobjects
 	private List<SpawnEnemyBehaviour> _enemySpawns = new List<SpawnEnemyBehaviour> ();
 	public List<SpawnEnemyBehaviour> enemySpawns
