@@ -162,7 +162,8 @@ public class LevelManager : MonoBehaviour
 		}
 		
 		
-		GameManager.instance.viewManager.setView(ViewManager.ViewName.InGameView);
+		// The pause menu also starts levels, and leaves the game paused.
+		GameManager.instance.pauseGame(false);
 	}
 
 

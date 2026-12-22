@@ -22,7 +22,7 @@ public class CharacterControllerCollider : MonoBehaviour {
 		if (source.gameObject.layer == LayerMask.NameToLayer("Player") ||
 		    source.gameObject.layer == LayerMask.NameToLayer("Ghost"))
 		{
-			source.gameObject.transform.parent = GameManager.instance.playerBehaviour.parentContainer.transform;
+			GameManager.instance.playerBehaviour.leavePlatform();
 		}
 		else if(source.gameObject.layer == LayerMask.NameToLayer("Enemy"))
 		{

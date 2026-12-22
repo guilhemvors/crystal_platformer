@@ -1,33 +1,20 @@
 ﻿using UnityEngine;
 using System.Collections;
 
-public class ChestBehaviour : MonoBehaviour {
-	private bool _usable = false;
-	private bool _open = false;
-
+public class ChestBehaviour : OpenableBehaviour {
 	public SpriteRenderer spriteRenderer;
 	public LootManager.LootLevel lootLevel;
 	public LootManager.ChestType chestType;
-	public BoxCollider2D boxCollider;
 
 	// Use this for initialization
 	void Start () {
 	
 	}
 	
-	// Update is called once per frame
-	void Update () {
-		if (_usable && !_open && (Input.GetKey (KeyCode.Z) || Input.GetKey (KeyCode.UpArrow)))
-		{
-			Debug.Log (" Opening chest");
-			open();
-		}
-	}
-	
-	
-	public void open()
+	public override void open()
 	{
-		_open = true;
+		base.open();
+		Debug.Log (" Opening chest");
 
 		Sprite sprite = Resources.Load<Sprite>("chest_basic_open3_1");
 		
@@ -42,8 +29,6 @@ public class ChestBehaviour : MonoBehaviour {
 		}
 
 		spriteRenderer.sprite = sprite;
-		boxCollider.size = new Vector2(sprite.texture.width, sprite.texture.height);
-		boxCollider.offset = new Vector2(sprite.texture.width * 0.5f , - sprite.texture.height * 0.5f);
 		
 		//spriteRenderer.gameObject.transform.localPosition = new Vector3(sprite.texture.width * 0.5f , - sprite.texture.height * 0.5f , 0);
 
@@ -58,9 +43,9 @@ public class ChestBehaviour : MonoBehaviour {
 	}
 
 
-	public void close()
+	public override void close()
 	{
-		_open = false;
+		base.close();
 
 
 		Sprite sprite = Resources.Load<Sprite>("chest_basic_1");
@@ -76,21 +61,6 @@ public class ChestBehaviour : MonoBehaviour {
 		}
 
 		spriteRenderer.sprite = sprite;
-		boxCollider.size = new Vector2(sprite.texture.width, sprite.texture.height);
-		boxCollider.offset = new Vector2(sprite.texture.width * 0.5f , - sprite.texture.height * 0.5f);
 
-	}
-	
-	
-	void OnTriggerEnter2D( Collider2D col )
-	{
-		_usable = true;
-		Debug.Log (col.gameObject.name + " started trigger with chest ");
-	}
-	
-	void OnTriggerExit2D( Collider2D col )
-	{
-		_usable = false;
-		Debug.Log (col.gameObject.name + " ended trigger with chest ");
 	}
 }

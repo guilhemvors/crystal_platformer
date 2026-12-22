@@ -292,5 +292,12 @@ public class PlayerBehaviour : MonoBehaviour
 	public void resetPlayer()
 	{
 		_controller.velocity = Vector3.zero;
+		// A player riding a platform is a child of that platform, and would be switched off with the old level.
+		leavePlatform();
+	}
+
+	public void leavePlatform()
+	{
+		transform.parent = parentContainer.transform;
 	}
 }

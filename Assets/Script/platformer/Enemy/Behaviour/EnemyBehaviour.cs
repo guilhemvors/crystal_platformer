@@ -30,6 +30,12 @@ public class EnemyBehaviour : MonoBehaviour {
 
 	public void addLife(float damage)
 	{
+		// Destroy() waits for the end of the frame, so other bullets can still hit a dead enemy.
+		if (life < 0.0f)
+		{
+			return;
+		}
+
 		life -= damage;
 		
 		if (life < 0.0f)
