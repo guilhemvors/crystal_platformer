@@ -189,6 +189,7 @@ public class CustomCharacterController2D : MonoBehaviour
 	// we use this flag to mark the case where we are travelling up a slope and we modified our delta.y to allow the climb to occur.
 	// the reason is so that if we reach the end of the slope we can make an adjustment to stay grounded
 	private bool _isGoingUpSlope = false;
+	private float _slopeSpeedModifier = 1f;
 	
 	
 	#region Monobehaviour
@@ -252,12 +253,14 @@ public class CustomCharacterController2D : MonoBehaviour
 	{
 		// save off our current grounded state which we will use for wasGroundedLastFrame and becameGroundedThisFrame
 		collisionState.wasGroundedLastFrame = collisionState.below;
+		Vector3 previousVelocity = velocity;
 		
 		// clear our state
 		collisionState.reset();
 		_raycastHitsLastFrame = new List<RaycastHit2D> (_raycastHitsThisFrame);
 		_raycastHitsThisFrame.Clear();
 		_isGoingUpSlope = false;
+		_slopeSpeedModifier = 1f;
 		
 		var desiredPosition = transform.position + deltaMovement;
 		primeRaycastOrigins( desiredPosition, deltaMovement );
@@ -300,11 +303,14 @@ public class CustomCharacterController2D : MonoBehaviour
 		if( _isGoingUpSlope )
 			velocity.y = 0;
 		
-		// cull velocity if we are to small to avoid weird behaviours when cheking for null velocity elsewhere
-		if( Mathf.Abs (velocity.x) <= minXVelocity )
-			velocity.x = 0;
-		if( Mathf.Abs (velocity.y) <= minYVelocity )
-			velocity.y = 0;
+		// The next frame starts from this speed, so a slope multiplier left in it would compound.
+		if( _slopeSpeedModifier > 0f )
+		{
+			velocity.x /= _slopeSpeedModifier;
+		}
+
+		velocity.x = cullResidualSpeed( velocity.x, previousVelocity.x, minXVelocity );
+		velocity.y = cullResidualSpeed( velocity.y, previousVelocity.y, minYVelocity );
 
 		sendOnStartCollision();
 		sendOnEndCollision();
@@ -524,6 +530,7 @@ public class CustomCharacterController2D : MonoBehaviour
 				// apply the slopeModifier to slow our movement up the slope
 				var slopeModifier = slopeSpeedMultiplier.Evaluate( angle );
 				deltaMovement.x *= slopeModifier;
+				_slopeSpeedModifier *= slopeModifier;
 				
 				// we dont set collisions on the sides for this since a slope is not technically a side collision
 				
@@ -632,10 +639,20 @@ public class CustomCharacterController2D : MonoBehaviour
 				var slopeModifier = slopeSpeedMultiplier.Evaluate( -angle );
 				deltaMovement.y = _raycastHit.point.y - slopeRay.y - skinWidth;
 				deltaMovement.x *= slopeModifier;
+				_slopeSpeedModifier *= slopeModifier;
 				collisionState.movingDownSlope = true;
 				collisionState.slopeAngle = angle;
 			}
 		}
+	}
+
+
+	// A speed this low also happens when starting or turning around, so only a slowing character is stopped.
+	private float cullResidualSpeed( float speed, float previousSpeed, float minimumSpeed )
+	{
+		bool isSlowingDown = Mathf.Abs( speed ) < Mathf.Abs( previousSpeed );
+		bool isResidual = Mathf.Abs( speed ) <= minimumSpeed;
+		return isSlowingDown && isResidual ? 0f : speed;
 	}
 	
 	#endregion
